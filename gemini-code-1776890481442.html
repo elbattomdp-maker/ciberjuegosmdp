@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Catálogo MeLi</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; background: #f4f4f4; }
+        .producto { border: 1px solid #ddd; padding: 15px; width: 200px; background: white; border-radius: 8px; text-align: center; }
+        .producto img { max-width: 100%; border-radius: 4px; }
+        .btn-comprar { display: block; margin-top: 10px; padding: 10px; background: #3483fa; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="catalogo">Cargando productos...</div>
+
+<script>
+    // REEMPLAZA ESTE NÚMERO POR TU SELLER_ID
+    const SELLER_ID = 'TU_ID_AQUÍ'; 
+
+    fetch(`https://api.mercadolibre.com/sites/MLA/search?seller_id=${SELLER_ID}`)
+        .then(response => response.json())
+        .then(data => {
+            const catalogo = document.getElementById('catalogo');
+            catalogo.innerHTML = ''; // Limpiar mensaje de carga
+            
+            data.results.forEach(prod => {
+                const html = `
+                    <div class="producto">
+                        <img src="${prod.thumbnail.replace('-I.jpg', '-O.jpg')}" alt="${prod.title}">
+                        <h4>${prod.title}</h4>
+                        <p>$ ${prod.price.toLocaleString('es-AR')}</p>
+                        <a href="${prod.permalink}" target="_blank" class="btn-comprar">Ver en MeLi</a>
+                    </div>
+                `;
+                catalogo.innerHTML += html;
+            });
+        });
+</script>
+
+</body>
+</html>
